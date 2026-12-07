@@ -210,7 +210,7 @@ jobs:
           token: ${{ secrets.FRO_BOT_PAT }}
 
       - name: Run Fro Bot
-        uses: fro-bot/agent@f69d2efdd346531825749faea71d2462c01ef263 # v0.161.1
+        uses: fro-bot/agent@c5a5fb1b6671a2e604334cfc5c3de2ed28fc0831 # v0.164.0
         env:
           OPENCODE_PROMPT_ARTIFACT: 'true'
           PROMPT: >-
