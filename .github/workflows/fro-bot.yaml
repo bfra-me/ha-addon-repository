@@ -168,7 +168,7 @@ jobs:
       (
         github.event.pull_request == null ||
         (
-          !github.event.pull_request.head.repo.fork &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
           !endsWith(github.event.pull_request.user.login || '', '[bot]')
         )
       ) && (
@@ -195,6 +195,23 @@ jobs:
         )
       )
     steps:
+      - name: Refuse fork PR heads from comment triggers
+        id: pr-head
+        if: github.event_name == 'issue_comment' && github.event.issue.pull_request
+        env:
+          GH_TOKEN: ${{ secrets.FRO_BOT_PAT }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          pr=$(gh api "repos/${REPOSITORY}/pulls/${PR_NUMBER}" --jq '[.head.repo.full_name // "", .head.sha] | @tsv')
+          head_repo=${pr%%$'\t'*}
+          head_sha=${pr##*$'\t'}
+          if [ "$head_repo" != "$REPOSITORY" ]; then
+            echo "::error::Refusing to check out non-same-repository PR head from comment trigger (PR #${PR_NUMBER})."
+            exit 1
+          fi
+          echo "sha=${head_sha}" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -202,8 +219,7 @@ jobs:
           persist-credentials: false
           ref: >-
             ${{
-              (github.event.issue.pull_request && format('refs/pull/{0}/head',
-                github.event.issue.number))
+              steps.pr-head.outputs.sha
               || github.event.pull_request.head.sha
               || ''
             }}
@@ -221,7 +237,7 @@ jobs:
               || ''
             }}
         with:
-          isolate-agent: true
+          isolate-agent: 'true'
           trace-endpoint: https://traces.fro.bot/fro-bot/v1/traces
           trace-headers: 'Authorization: Bearer ${{ secrets.FRO_BOT_TRACE_TOKEN }}'
           auth-json: ${{ secrets.OPENCODE_AUTH_JSON }}
