@@ -40,12 +40,13 @@ chore(deps): update the pinned action
 
 ## Local checks
 
-The repository uses Node.js `22.11.0` and Python `3.13.13`, as pinned in `.tool-versions`.
+Node.js and Python versions are pinned in `.tool-versions`. The Prettier version is `PRETTIER_VERSION` in `.github/workflows/main.yaml`.
 
 There is no `package.json` and no local npm script. Run the tools directly:
 
 ```sh
-npx prettier@3.8.3 --check CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md .github/PULL_REQUEST_TEMPLATE.md AGENTS.md
+PRETTIER_VERSION=$(sed -n 's/.*PRETTIER_VERSION: \([0-9.]*\).*/\1/p' .github/workflows/main.yaml)
+npx "prettier@${PRETTIER_VERSION}" --check CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md .github/PULL_REQUEST_TEMPLATE.md AGENTS.md
 npx markdownlint-cli2 CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md .github/PULL_REQUEST_TEMPLATE.md AGENTS.md
 pre-commit run --all-files
 ```
