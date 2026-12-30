@@ -72,6 +72,8 @@ env:
     Perform daily repository autohealing for this Home Assistant add-on template repository.
     Work through each category in order. ALL changes MUST go through pull requests — do NOT
     commit directly to the default branch. Prefer minimal diffs and avoid destructive changes.
+    Before you open a PR, look for an open one that makes the same change, including Renovate's.
+    If there is one, fix or update it instead of opening another.
 
     1. ERRORED PRs
        Find open PRs with failing CI checks. For each failing PR:
@@ -237,6 +239,8 @@ jobs:
               || ''
             }}
         with:
+          # Fix runs open a pull request. In the default mode their edits are thrown away with the runner.
+          output-mode: ${{ github.event_name == 'schedule' && 'branch-pr' || 'auto' }}
           isolate-agent: 'true'
           trace-endpoint: https://traces.fro.bot/fro-bot/v1/traces
           trace-headers: 'Authorization: Bearer ${{ secrets.FRO_BOT_TRACE_TOKEN }}'
