@@ -28,7 +28,7 @@ jobs:
         with:
           inputs: .github/workflows/
           min-severity: medium
-          version: 1.30.0
+          version: 1.34.0
   actionlint:
     name: Actionlint
     runs-on: ubuntu-latest
