@@ -38,7 +38,7 @@ This file has two deliberately separate audiences. Apply only the part that matc
 ### Conventions — template
 
 - Keep add-on discovery dynamic. A top-level directory containing `config.json`, `config.yaml`, or `config.yml` is an add-on; do not hardcode `example`.
-- Use the composable Home Assistant builder actions at the pinned `4de35182ce1e329181bffcbcc84d33db5e2c7e10` ref with the `# 2026.06.0` comment. Do not restore the retired top-level `home-assistant/builder` action.
+- Use the composable Home Assistant builder actions at the pinned `7412f0023ea9b6e58e8bb5059f1660f51376f49a` ref with the `# 2026.09.0` comment. Do not restore the retired top-level `home-assistant/builder` action.
 - `build-image` injects only `BUILD_ARCH` and `BUILD_VERSION`. Add-on Dockerfiles must use a generic multi-platform base such as `ghcr.io/home-assistant/base:<tag>@sha256:<digest>`, never a per-architecture `{arch}-base` image. A per-architecture base can silently put the wrong architecture inside another tag.
 - `build-image` supplies and overrides `io.hass.arch`, `io.hass.version`, and `org.opencontainers.image.{created,source,version}`. Dockerfiles supply `io.hass.{type,name,description,url}` and `org.opencontainers.image.{title,description,licenses}`. Set `io.hass.type` to `addon`; use an SPDX identifier for `licenses`.
 - Build each architecture on its native runner: `ubuntu-24.04` for `amd64` and `ubuntu-24.04-arm` for `aarch64`.
