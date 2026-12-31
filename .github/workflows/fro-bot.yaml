@@ -97,10 +97,10 @@ env:
        Renovate owns routine version updates: actions, reusable workflows, Docker images and
        .pre-commit-config.yaml hooks. Do NOT open a PR for one, even if Renovate has it queued,
        rate-limited or waiting for approval.
-       Change a version only to fix a critical/high advisory (category 2) or a failing check on an
-       open PR (category 1).
-       Check that Renovate's latest run passed. If it failed, report it under "Items Needing Human
-       Attention".
+       Change a dependency version only to fix a critical/high advisory (category 2) or a failing
+       check on an open PR (category 1). The consistency fixes in category 4 are still allowed.
+       Check that the latest completed, non-skipped Renovate run on `main` passed. If it failed,
+       report it under "Items Needing Human Attention".
 
     4. DEVELOPER EXPERIENCE
        Ensure consistent formatting and linting across the repository.
