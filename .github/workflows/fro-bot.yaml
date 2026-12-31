@@ -85,7 +85,7 @@ env:
        e. Comment on the PR explaining what failed and what was fixed.
 
     2. SECURITY
-       Review Renovate alerts and open Renovate PRs for vulnerable or outdated dependencies:
+       Review Renovate alerts and open Renovate PRs for vulnerable dependencies:
        - If a security update PR exists but has conflicts or failures, fix and push to that branch.
        - For unaddressed critical/high advisories affecting Docker base images or GitHub Actions,
          create a new PR with the remediation.
@@ -94,15 +94,13 @@ env:
        - Do NOT bulk-update unrelated dependencies in a security PR.
 
     3. HEALTH & MAINTENANCE
-       Check for outdated dependencies:
-       - .github/workflows/*.yaml: verify SHA-pinned actions are still current (compare against
-         fro-bot/agent, actions/checkout, dorny/paths-filter, frenck/action-addon-linter,
-         creyD/prettier_action, chrisdickinson/setup-yq latest SHAs).
-       - bfra-me/.github reusable workflow version (currently v4.16.6): check if a newer version
-         is available and create a PR to update if so.
-       - .pre-commit-config.yaml: check if hook revisions are current; create a PR if any are
-         significantly outdated.
-       Create one PR per dependency area. Do NOT combine unrelated upgrades.
+       Renovate owns routine version updates: actions, reusable workflows, Docker images and
+       .pre-commit-config.yaml hooks. Do NOT open a PR for one, even if Renovate has it queued,
+       rate-limited or waiting for approval.
+       Change a version only to fix a critical/high advisory (category 2) or a failing check on an
+       open PR (category 1).
+       Check that Renovate's latest run passed. If it failed, report it under "Items Needing Human
+       Attention".
 
     4. DEVELOPER EXPERIENCE
        Ensure consistent formatting and linting across the repository.
