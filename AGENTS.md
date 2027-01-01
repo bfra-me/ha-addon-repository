@@ -47,7 +47,7 @@ This file has two deliberately separate audiences. Apply only the part that matc
 - `config.yaml` is the sole release-version source. Its `version` must equal the top `## <version>` heading in the add-on's `CHANGELOG.md`. Do not add git tags, GitHub Releases, semantic-release, or changesets.
 - Pin every external action to a commit SHA and retain a version comment. Use Conventional Commits with scopes, such as `feat(ci):`, `fix(example):`, and `chore(deps):`.
 - Keep settings as code in `.github/settings.yml` and dependency policy in `.github/renovate.json5`.
-- Follow the repository tooling: Node.js `22.11.0`, Python `3.13.13`, Prettier `3.8.3`, markdownlint-cli2, and pre-commit. There is no `package.json` or Node package.
+- Follow the repository tooling: Node.js and Python (versions in `.tool-versions`), Prettier (`PRETTIER_VERSION` in `.github/workflows/main.yaml`), markdownlint-cli2, and pre-commit. There is no `package.json` or Node package.
 
 ### Anti-patterns — template
 
