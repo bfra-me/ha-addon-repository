@@ -1,5 +1,9 @@
 <!-- https://developers.home-assistant.io/docs/add-ons/presentation#keeping-a-changelog -->
 
+## 1.2.9
+
+- Update the base image to Home Assistant base `3.25`.
+
 ## 1.2.8
 
 - Document common add-on configuration options and clarify AppArmor rename requirements.
